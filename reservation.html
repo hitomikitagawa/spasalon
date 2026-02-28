@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="代官山駅から徒歩3分、ゆったりと落ち着ける雰囲気のプライベートヘッドスパサロンYushin。日ごろの疲れを癒しながら、くつろぎの時間を心ゆくまでお楽しみください。">
+    <meta name="robots" content="noindex">
+    <title> reservation | Headspa salon Yushin | 代官山のヘッドスパサロン専門店</title>
+    <link rel="stylesheet" href="css/recet.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/reservation.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="gnav-inner">
+            <div class="logo">
+                <a href="index.html"><img src="img/logo.png" alt="ロゴ"></a>
+            </div>
+            <p class="gnav_btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </p>
+            <div class="gnav_menu">
+                <ul class="gnav-list">
+                    <li><a href="index.html">TOP</a></li>
+                    <li><a href="news.html">NEWS</a></li>
+                    <li><a href="menu.html">MENU</a></li>
+                    <li><a href="staff.html">STAFF</a></li>
+                    <li><a href="reservation.html">RESERVATION</a></li>
+                </ul>
+            </div>
+        </nav>
+        <a class="gnav-reservation" href="reservation.html">RESERVATION</a>
+    </header>
+
+    <main>
+        <section id="reservation-form" class="wrapper">
+            <h1>RESERVATION</h1>
+            <p>ご希望のコースと日時をご選択後、必要事項を入力し送信してください。通常営業日１〜２日以内にご連絡いたします。
+                <br>
+                インスタグラムのDMからもお問い合わせ・ご予約いただけます。
+                <br>
+                また、お急ぎの方はお電話でのご予約も受け付けております。
+            </p>
+
+            <div id="booking">
+                <h2>ご予約フォーム</h2>
+                <form>
+                    <label>ご希望のコース</label>
+                    <select name="menu">
+                        <option value="short">【ショート】ドライアロマスパ　¥6,000 / 35min
+                        </option>
+                        <option value="standard">【スタンダード】アロマスパ　¥11,000 / 60min</option>
+                        <option value="premium">【プレミアム】デトックスアロマスパ　¥15,000 / 90min</option>
+                    </select>
+                    <label>日にち（カレンダーから選択）</label>
+                    <input type="date" name="date" required>
+
+                    <label>時間</label>
+                    <select name="time" required>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                        <option value="19:00">19:00</option>
+                    </select>
+
+                    <label>氏名</label>
+                    <input type="text" name="name" placeholder="例: 北川 湧心" required>
+
+                    <label>電話番号</label>
+                    <input type="tel" name="phone" placeholder="例: 09012345678" required>
+
+                    <label>メールアドレス</label>
+                    <input type="email" name="useremail" placeholder="例: abc123@gmail.com" required>
+
+                    <label>その他（任意）</label>
+                    <textarea name="content" placeholder="例: ご質問やご要望などがございましたらご記入ください。特にない場合は未記入でかまいません。"></textarea>
+                </form>
+                <div class="form-submit">
+                    <button type="submit">送信する</button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-address">
+                <div>
+                    <h3>Headspa salon <span>Yushin</span></h3>
+                    <p>〒152-0035 東京都渋谷区代官山町1-2-3 1F</p>
+                    <a href="https://maps.app.goo.gl/W9CgS49pZUQDGecq6" target="_blank" class="googlemap"><img
+                            src="img/googlemap.svg" alt="地図マーク"> google map</a>
+                    <p>
+                        Open: 10:00 am - 8:00 pm<br>
+                        Close: Mondays<br>
+                        Tel: 03-1234-5678<br>
+                        E-mail: info@xxxxxxx.jp
+                    </p>
+                </div>
+                <div class="icon">
+                    <ul>
+                        <li><a href="#" target="_blank"><img src="img/X-logo-white.png" alt="エックスアイコンロゴ"></a></li>
+                        <li><a href="#" target="_blank"><img src="img/Instagram_Glyph_White.png"
+                                    alt="インスタグラムアイコンロゴ"></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <ul class="nav-list">
+                    <li><a href="index.html">TOP</a></li>
+                    <li><a href="news.html">NEWS</a></li>
+                    <li><a href="menu.html">MENU</a></li>
+                    <li><a href="staff.html">STAFF</a></li>
+                    <li><a href="reservation.html">RESERVATION</a></li>
+            </div>
+        </div>
+        <p class="copyright">&copy; Headspa salon Yushin</p>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

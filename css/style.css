@@ -1,0 +1,1203 @@
+/* PCファースト
+タブレット：[max-width: 768px]
+スマホ：[max-width: 480px] */
+
+
+@charset "utf-8";
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    box-sizing: border-box;
+    background-color: #EFE9E6;
+    font-family: '游明朝', 'Yu Mincho', YuMincho, 'Hiragino Mincho Pro', serif;
+    font-size: 0.875rem;
+    color: #2D2A29;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+li {
+    list-style: none;
+}
+
+.logo {
+    width: 120px;
+    /* 100だと小さすぎるので調整 */
+}
+
+.logo a {
+    display: block;
+    height: auto;
+}
+
+.wrapper {
+    width: 90%;
+    margin: 0 auto;
+    padding-bottom: 120px;
+    overflow: hidden;
+}
+
+/* ---左から流れる文字--- */
+/* h1のクラス */
+.textanimation {
+    font-size: 4rem;
+    color: #2D2A29;
+    font-weight: bold;
+    display: flex;
+    /* ::beforeと横並びに */
+    align-items: center;
+    margin-bottom: 70px;
+}
+
+h1::before {
+    content: "";
+    width: 8rem;
+    height: 3px;
+    background-color: #2D2A29;
+    margin-right: 1rem;
+}
+
+@keyframes showTextFromBottom {
+    0% {
+        transform: translateY(100%);
+
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.textanimation span {
+    animation: showText 1s backwards;
+    display: inline-block;
+    animation-delay: 1s;
+    /* 遅延を最小化する */
+}
+
+.textanimation>span {
+    overflow: hidden;
+}
+
+.textanimation>span>span {
+    animation: showTextFromBottom 0.5s backwards;
+    animation-delay: 0.5s;
+    /* 遅延を調整して速く表示 */
+}
+
+/* ---スクロールで下からふわっと出てくるアニメーション--- */
+.animation {
+    opacity: 0;
+    visibility: hidden;
+    transition: 3s;
+    transform: translateY(50px);
+}
+
+.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ---------------
+　 　ヘッダー
+--------------- */
+
+.header {
+    background-color: #fff;
+    position: fixed;
+    z-index: 10000;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    opacity: 70%;
+    height: 80px;
+}
+
+.gnav-inner {
+    width: 100%;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gnav-list {
+    text-align: center;
+    background: #fff;
+    padding: 0;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.gnav-list li:last-child {
+    display: none;
+}
+
+.gnav-list li a {
+    display: block;
+    font-size: 1rem;
+    color: #2D2A29;
+    text-decoration: none;
+}
+
+.gnav-list li a:hover {
+    opacity: 0.7;
+}
+
+.gnav-reservation {
+    width: 170px;
+    height: 80px;
+    /* headerの高さに合わせる */
+    line-height: 80px;
+    /* テキスト中央揃えのため必要 */
+    background-color: #2D2A29;
+    color: #EFE9E6;
+    font-size: 1rem;
+    text-align: center;
+    display: inline-block;
+}
+
+.gnav-reservation:hover {
+    background-color: #CBA890;
+}
+
+/* ---------------
+　 　   MV
+--------------- */
+
+#mainvisual {
+    margin-bottom: 150px;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#mainvisual video {
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    position: absolute;
+    z-index: 99;
+}
+
+#mainvisual p {
+    position: absolute;
+    top: 50%;
+    left: 57%;
+    color: #EFE9E6;
+    font-size: 1rem;
+    z-index: 100;
+    padding: 20px;
+}
+
+#mainvisual p span {
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---MV右下スクロール--- */
+.scroll_down {
+    position: absolute;
+    bottom: 1%;
+    right: 10%;
+    animation: arrowmove 1s ease-in-out infinite;
+    z-index: 101;
+}
+
+.scroll_down span {
+    position: absolute;
+    left: -24px;
+    bottom: 17px;
+    color: #EFE9E6;
+    font-size: 0.75rem;
+    letter-spacing: .2em;
+    writing-mode: vertical-rl;
+    text-decoration: none;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.scroll_down:before {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    right: -6px;
+    width: 2px;
+    height: 20px;
+    background: #EFE9E6;
+    transform: skewX(-31deg);
+}
+
+.scroll_down:after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    right: 0;
+    width: 2px;
+    height: 85px;
+    background: #EFE9E6;
+}
+
+@keyframes arrowmove {
+    0% {
+        bottom: 1%;
+    }
+
+    50% {
+        bottom: 5%;
+    }
+
+    100% {
+        bottom: 1%;
+    }
+}
+
+/* ---------------
+　 　  NEWS
+--------------- */
+
+#news .list {
+    display: flex;
+    justify-content: space-between;
+    margin: 50px 0;
+    padding: 0 5%;
+}
+
+#news .list li {
+    width: calc(100%/3);
+    border-right: solid 1px #2D2A29;
+    padding: 10px 20px;
+}
+
+#news .list li:last-child {
+    border-right: none;
+}
+
+#news .list li a {
+    text-decoration: none;
+    display: inline-block;
+    padding: 10px 0;
+    color: #2D2A29;
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    background-color: #EFE9E6;
+    text-decoration: none;
+    color: #2D2A29;
+    transition: background-color 0.3s ease;
+}
+
+#news .list li a:hover {
+    background-color: #ccc;
+}
+
+#news .list li .date-area {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+#news .list li .date-area .news {
+    width: 50px;
+    height: 20px;
+    line-height: 20px;
+    background-color: #2D2A29;
+    color: #EFE9E6;
+    display: inline-block;
+    font-size: 0.75rem;
+    margin-left: 10px;
+    text-align: center;
+}
+
+/* ---新着マーク--- */
+#news .list li .date-area .new {
+    color: #FF4747;
+    font-size: 0.6rem;
+    border: 1px solid #FF4747;
+    padding: 3px 6px;
+    margin-left: 1em;
+    /* 「NEWS」との間隔を調整 */
+    display: inline-block;
+    line-height: 1;
+}
+
+#news .list li p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 1;
+    /* 最大1行まで表示 */
+    text-overflow: ellipsis;
+    /* 溢れた部分を「…」で省略 */
+    line-height: 1.5;
+    height: 1.5em;
+    margin: 0;
+    padding-right: 0.5em;
+    /* 右側に余白を追加 */
+    font-family: Arial, sans-serif;
+    /* 「...」が「・・・」になるのを防ぐ為英語フォントを指定 */
+}
+
+/* ---ボタン--- */
+#news .button {
+    background: #565351;
+    /* ここだけ強調しすぎるので色薄めに */
+    border-radius: 9999px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    max-width: 180px;
+    padding: 7px 25px;
+    color: #EFE9E6;
+    line-height: 2;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+    margin: 0 0 0 auto;
+    /* ボタンを右寄せに */
+}
+
+#news .button:hover {
+    background: #ccbeb3;
+    color: #2D2A29;
+}
+
+/* ボタンの中の矢印アイコン */
+#news .button:after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-top: 1.5px solid #EFE9E6;
+    border-right: 1.5px solid #EFE9E6;
+    transform: rotate(45deg);
+    margin-left: 8px;
+    /* テキストとの間隔 */
+    transition: 0.3s ease-in-out;
+}
+
+#news .button a:hover:after {
+    border-color: #565351;
+}
+
+
+/* ---------------
+　 　  ABOUT
+--------------- */
+#about {
+    margin-bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    /* h１と「画像＆テキスト」を縦方向に配置 */
+}
+
+#about .about-inner {
+    display: flex;
+    justify-content: space-between;
+    /* 画像たちとテキストをくくって横並びに整える */
+}
+
+#about .img {
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+#about .img img {
+    width: 100%;
+    object-fit: cover;
+}
+
+#about .img img:first-of-type {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70%;
+    height: 350px;
+    z-index: 50;
+}
+
+#about .img img:last-of-type {
+    position: absolute;
+    top: 340px;
+    left: 200px;
+    width: 65%;
+    z-index: 40;
+}
+
+#about .text {
+    width: 45%;
+    padding: 2% 3%;
+}
+
+#about .text h2 {
+    font-size: 2rem;
+    line-height: 1.5;
+    margin-bottom: 50px;
+}
+
+#about .text p {
+    font-size: 1rem;
+    line-height: 2.5;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------------
+　 　MENU&STAFF
+--------------- */
+#menuStaff {
+    margin-bottom: 100px;
+}
+
+#menuStaff .menuStaff-inner {
+    display: flex;
+    justify-content: space-around;
+}
+
+/* ---ホバー時写真が枠内で拡大する設定追加（下記３つ）--- */
+#menuStaff .menuStaff-inner .item {
+    width: 550px;
+    height: 400px;
+    overflow: hidden;
+    /* 親要素のサイズを維持し、ホバー時に画像の拡大部分を隠す */
+    position: relative;
+    /* 画像の位置を親要素内で調整可能にする */
+}
+
+.menuStaff-img {
+    transition: transform 1s ease-in-out;
+    /* transition: transform 0.5s ease-in-out; 森田先生のアドバイス「より遅くすることで雰囲気がでる*/
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.menuStaff-img:hover {
+    transform: scale(1.5);
+}
+
+
+#menuStaff .menuStaff-inner .item .text {
+    /* max-width: 290px;　→四角ではなく帯状にするため消去 */
+    color: #EFE9E6;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 15px 0;
+    margin: 0 auto;
+    position: absolute;
+    top: 30%;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+#menuStaff .menuStaff-inner .item .text .title {
+    font-size: 3rem;
+}
+
+#menuStaff .menuStaff-inner .item .text span {
+    font-size: 1rem;
+    margin-bottom: 2px;
+    color: #2D2A29;
+    background-color: #EFE9E6;
+    opacity: 50%;
+    text-align: center;
+    margin-top: 1.5rem;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+}
+
+/* ---------------
+　 　  SALON
+--------------- */
+#salon {
+    margin-bottom: 100px;
+}
+
+#salon .salon-item {
+    display: flex;
+    justify-content: space-around;
+    flex-direction: row-reverse;
+    padding: 0 10%;
+    gap: 100px;
+}
+
+#salon .salon-item .salon-info {
+    font-size: 1.125rem;
+    text-align: left;
+    line-height: 2;
+    width: 100%;
+}
+
+#salon .salon-item .salon-info span {
+    font-size: 1.5rem;
+    /* ---下線の太線(もう一つ下は細い線)--- */
+    position: relative;
+    margin-bottom: 0.5rem;
+    padding: 0.3rem 0;
+    border-bottom: 2px solid #565351;
+}
+
+#salon .salon-item .salon-info span::before {
+    position: absolute;
+    bottom: -0.4rem;
+    left: 0rem;
+    right: 0rem;
+    border-bottom: 1px solid #565351;
+    content: '';
+}
+
+
+#salon .salon-item .salon-info p {
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+/* ---googlemap地図埋め込み--- */
+#salon .salon-map {
+    /* グーグルマップをグレースケールにする */
+    filter: grayscale(1);
+    margin-bottom: 20px;
+}
+
+#salon .salon-map iframe {
+    width: 600px;
+    height: 450px;
+}
+
+
+/* ---------------
+　 　RESERVATION
+--------------- */
+#reservation {
+    margin-bottom: 120px;
+    height: 400px;
+    background-image: url(../img/reservation.jpg);
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    text-align: center;
+    padding: 120px 0 20px 0;
+}
+
+#reservation .text {
+    display: inline-block;
+    text-align: center;
+}
+
+#reservation .text .title {
+    font-size: 3rem;
+    color: #2D2A29;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ---ボタン(NEWSボタンの矢印ないVer)--- */
+#reservation .text .button {
+    background: #565351;
+    border-radius: 9999px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    max-width: 150px;
+    padding: 7px 25px;
+    color: #EFE9E6;
+    line-height: 2;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+}
+
+#reservation .text .button:hover {
+    background: #ccbeb3;
+    color: #2D2A29;
+}
+
+/* ---------------
+　 　  フッター
+--------------- */
+h3 {
+    font-size: 0.875rem;
+    padding-bottom: .5rem;
+}
+
+h3 span {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.footer-inner {
+    background-color: #2D2A29;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 20px;
+}
+
+.footer-address {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #EFE9E6;
+    padding-top: 100px;
+    padding-bottom: 40px;
+    text-align: center;
+    line-height: 2;
+    gap: 20px;
+}
+
+.footer-address div:first-child {
+    margin: 0 auto;
+}
+
+/* ---googlemapリンク埋め込み--- */
+.googlemap {
+    position: relative;
+    color: #EFE9E6;
+    text-decoration: underline;
+}
+
+.googlemap:hover {
+    opacity: 0.5;
+}
+
+/* ---googlemap横の位置アイコン--- */
+.googlemap img {
+    width: 1rem;
+    position: absolute;
+    left: -1rem;
+    /* 左にマイナス1.5文字分の位置に指定 */
+    top: 0.05rem;
+}
+
+.icon ul {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.icon img {
+    max-width: 25px;
+}
+
+.icon img:hover {
+    opacity: 0.5;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 30px;
+}
+
+.nav-list li {
+    /* width: calc(100%/5); */
+    border-right: solid 0.5px #EFE9E6;
+    padding: 5px 20px;
+}
+
+.nav-list li:last-child {
+    border-right: none;
+}
+
+.nav-list li a {
+    display: block;
+    font-size: 0.75rem;
+    color: #EFE9E6;
+    text-decoration: none;
+}
+
+.nav-list li a:hover {
+    opacity: 0.5;
+}
+
+.copyright {
+    background-color: #EFE9E6;
+    color: #2D2A29;
+    background-color: #EFE9E6;
+    text-align: center;
+    line-height: 3rem;
+}
+
+/* ---トップへ戻るボタン--- */
+#backToTop a {
+    color: #CBA890;
+    font-weight: 700;
+    position: fixed;
+    bottom: 24px;
+    right: 80px;
+    text-decoration: none;
+    display: block;
+    width: 100px;
+    padding: 16px 20px;
+    text-align: right;
+    transform: rotate(90deg);
+    transform-origin: bottom right;
+    opacity: 0;
+    transition: opacity 0.4s ease-in;
+}
+
+#backToTop a.fadein {
+    opacity: 1;
+}
+
+.arrow1 {
+    width: 48px;
+    height: 1.5px;
+    background: #CBA890;
+    position: absolute;
+    top: 50%;
+    right: 62.5px;
+}
+
+.arrow2 {
+    width: 1.5px;
+    height: 12px;
+    background: #CBA890;
+    position: absolute;
+    top: calc(50% + 1.5px);
+    right: 109px;
+    transform: rotate(-130deg);
+    transform-origin: top left;
+}
+
+/* /////////////////
+    タブレット
+///////////////// */
+@media screen and (max-width: 768px) {
+
+    .wrapper {
+        padding-bottom: 80px;
+    }
+
+    .header {
+        font-size: 0.875rem;
+        text-align: center;
+        height: 50px;
+    }
+
+    .gnav-inner {
+        height: 50px;
+    }
+
+    .logo {
+        width: 100px;
+    }
+
+    .gnav-list {
+        gap: 0.875rem;
+    }
+
+    .gnav-list li a {
+        font-size: 0.875rem;
+    }
+
+    .gnav-reservation {
+        font-size: 0.875rem;
+        height: 50px;
+        line-height: 50px;
+
+    }
+
+    #mainvisual video {
+        height: 100vh;
+    }
+
+    #mainvisual p {
+        font-size: 1rem;
+        line-height: 1.5;
+        padding: 15px;
+    }
+
+    #mainvisual p span {
+        font-size: 2rem;
+        margin-bottom: 1.125rem;
+    }
+
+    /* h1のこと */
+    .textanimation {
+        font-size: 3rem;
+        margin-bottom: 30px;
+    }
+
+    #news .list {
+        display: block;
+    }
+
+    #news .list li {
+        width: 100%;
+        border-right: none;
+    }
+
+    #news .list li p {
+        display: block;
+        overflow: unset;
+        -webkit-line-clamp: unset;
+        -webkit-box-orient: unset;
+        text-overflow: unset;
+    }
+
+    #about {
+        padding-bottom: 150px;
+    }
+
+    #about .about-inner {
+        display: flex;
+        flex-direction: column-reverse;
+        /* レスポンシブ対応のため縦並び&テキスト上に */
+        gap: 200px;
+        padding: 10px;
+    }
+
+    #about .img {
+        /* width: 100%; */
+        display: flex;
+        justify-content: center;
+        flex-direction: row;
+        /* 横並びに配置 */
+        align-items: center;
+        gap: 15px;
+        position: relative;
+    }
+
+
+    #about .img img:first-of-type {
+        width: calc(50% - 10px);
+        position: absolute;
+        top: -250px;
+        left: 0;
+        width: 80%;
+        height: 350px;
+        object-fit: contain;
+    }
+
+    #about .img img:last-of-type {
+        width: calc(50% - 10px);
+        position: absolute;
+        top: -100px;
+        left: 400px;
+        width: 70%;
+        object-fit: contain;
+    }
+
+
+    #about .text {
+        width: 90%;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    #about .text h2 {
+        font-size: 1.3rem;
+    }
+
+    #about .text p {
+        font-size: 0.875rem;
+        line-height: 1.6;
+    }
+
+
+    #menuStaff .menuStaff-inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 50px;
+    }
+
+    #salon .salon-item {
+        flex-direction: column;
+        /* 縦並びに変更 */
+        gap: 20px;
+        padding: 0 5%;
+    }
+
+    #salon .salon-info {
+        text-align: center;
+        padding-left: 5%;
+    }
+
+    #salon .salon-map iframe {
+        width: 100%;
+        height: 300px;
+    }
+
+    #reservation {
+        height: 300px;
+    }
+
+    #reservation .text .title {
+        font-size: 2rem;
+    }
+
+    #reservation .text .button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    .footer-inner {
+        text-align: center;
+    }
+
+    .footer-address {
+        padding: 30px 0;
+    }
+}
+
+/* /////////////////
+    モバイル
+///////////////// */
+@media screen and (max-width: 480px) {
+    h1::before {
+        display: none;
+    }
+
+    h1::after {
+        content: "";
+        width: 8rem;
+        height: 3px;
+        background-color: #2D2A29;
+        margin-right: 1rem;
+        }
+
+    .wrapper {
+        padding-bottom: 50px;
+    }
+
+    .header {
+        font-size: 0.875rem;
+        text-align: center;
+        height: 50px;
+    }
+
+    .gnav-inner {
+        height: 50px;
+        padding: 0 10px;
+    }
+
+    .logo {
+        width: 80px;
+    }
+
+    /* ハンバーガーメニュー */
+    .gnav_menu {
+        background-color: #565351;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100%;
+        padding-top: 50px;
+        z-index: 999;
+    }
+
+    .gnav_menu ul {
+        padding: 0;
+        height: 70%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        background-color: #565351;
+    }
+
+    .gnav_menu ul li {
+        padding: 20px 28px;
+        text-align: center;
+    }
+
+    .gnav_menu ul li:last-child{
+        display: block;
+    }
+
+    .gnav_menu ul li a {
+        font-size: 1.5rem;
+        color: #EFE9E6;
+        background-color: #565351;
+        display: block;
+    }
+
+    /* 右上の３本線 */
+    .gnav_btn {
+        display: block;
+        position: fixed;
+        width: 30px;
+        height: 30px;
+        top: 15px;
+        right: 15px;
+        z-index: 9999;
+        transition: all 0.5s;
+        cursor: pointer;
+    }
+
+    .gnav_btn span {
+        display: block;
+        position: absolute;
+        width: 30px;
+        height: 2px;
+        background-color: #565351;
+        left: 0;
+        border-radius: 4px;
+        transition: all 0.5s;
+    }
+
+    .gnav_btn span:nth-child(1) {
+        top: 4px;
+    }
+
+    .gnav_btn span:nth-child(2) {
+        top: 14px;
+    }
+
+    .gnav_btn span:nth-child(3) {
+        bottom: 4px;
+    }
+
+    /* ハンバーガーメニューが開いたら（.openがついたら） */
+    .gnav_menu.open {
+        right: 0;
+        transition: all 0.5s;
+    }
+
+    .open.gnav_btn span {
+        background-color: #EFE9E6;
+    }
+
+    .open.gnav_btn span:nth-child(1) {
+        transform: translateY(10px) rotate(-315deg);
+    }
+
+    .open.gnav_btn span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .open.gnav_btn span:nth-child(3) {
+        transform: translateY(-10px) rotate(315deg);
+    }
+
+
+    .gnav-reservation {
+        display: none;
+    } 
+
+    #mainvisual {
+        margin-bottom: 50px;
+        height: 100vh;
+    }
+
+    #mainvisual video {
+        height: 100vh;
+        object-fit: cover;
+    }
+
+    #mainvisual p {
+        font-size: 0.75rem;
+        padding: 15px;
+        left: 10%;
+    }
+
+    #mainvisual p span {
+        font-size: 1.5rem;
+    }
+
+    .scroll_down {
+        position: absolute;
+        bottom: 50%;
+        right: 10%;
+        animation: arrowmove 3s ease-in-out infinite;
+        animation-timing-function: linear;
+        animation-duration: 1.5s;
+        z-index: 500;
+        }
+
+
+    #about {
+        padding-bottom: 50px;
+        margin-bottom: 50px;
+    } 
+
+    #about .img img:first-of-type {
+        /* width: calc(50% - 10px); */
+        position: absolute;
+        top: -280px;
+        left: 0;
+        width: 80%;
+        height: 350px;
+        object-fit: contain;
+    }
+
+    #about .img img:last-of-type {
+        /* width: calc(50% - 10px); */
+        position: absolute;
+        top: -100px;
+        left: 160px;
+        width: 70%;
+        object-fit: contain;
+    }
+
+    #menuStaff {
+        margin-bottom: 50px;
+    }
+
+    #menuStaff .menuStaff-inner .item img{
+        height: 90%;
+    }
+
+    #menuStaff .menuStaff-inner .item .text .title {
+        font-size: 2rem;
+    } 
+
+    #salon .salon-item .salon-info p {
+        font-size: 0.75rem;
+    }
+
+    .footer-address {
+        font-size: 0.75rem;
+        padding: 10px 0;
+    }
+
+    .nav-list {
+        margin: 10px 0;
+    }
+
+    .nav-list li {
+        padding: 5px 10px;
+    }
+    .nav-list li a {
+        font-size: 0.6rem
+    }
+
+}

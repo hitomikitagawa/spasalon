@@ -1,0 +1,147 @@
+#staff {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #f9f7f5;
+    color: #2D2A29;
+    margin-bottom: 50px;
+}
+
+#staff h1 {
+    font-size: 3rem;
+    letter-spacing: 0.1em;
+    color: #EFE9E6;
+    font-weight: bold;
+    text-align: center;
+    line-height: 320px;
+    margin-top: 60px;
+    margin-bottom: 50px;
+    background-image: url(../img/staff.jpg);
+    height: 320px;
+    background-size: 103%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+#staff h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #2D2A29;
+    font-weight: bold;
+}
+
+#staff p {
+    font-size: 1rem;
+    line-height: 2rem;
+    margin-bottom: 40px;
+    color: #565351;
+    margin-bottom: 30px;
+}
+
+.staff-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* カード全体のスタイル */
+.staff-card {
+    background-color: #fff;
+    border: 1px solid #dcd8d5;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.staff-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.staff-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.staff-card h3 {
+    font-size: 1.5rem;
+    margin: 15px 0 10px;
+    color: #2D2A29;
+}
+
+#staff .staff-card p {
+    font-size: 0.875rem;
+    margin-bottom: 15px;
+    color: #565351;
+    padding: 0 15px;
+}
+
+.staff-card .button {
+    background: #565351;
+    border-radius: 9999px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    max-width: 150px;
+    padding: 5px 20px;
+    color: #EFE9E6;
+    line-height: 2;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+    margin-bottom: 20px;
+}
+
+.staff-card .button:hover {
+    background: #ccbeb3;
+    color: #2D2A29;
+}
+
+
+@media (max-width: 768px) {
+    #staff h1 {
+        font-size: 2rem;
+        line-height: 200px;
+        height: 200px;
+        background-size: cover;
+        margin-bottom: 20px;
+    }
+
+    #staff {
+        padding-top: 0;
+    }
+
+    #staff h2 {
+        font-size: 1.5rem;
+    }
+
+    #staff p {
+        font-size: 0.875rem;
+    }
+
+    .staff-card {
+        padding: 15px;
+    }
+
+    .staff-card h3 {
+        font-size: 1rem;
+    }
+
+    .staff-card p {
+        font-size: 0.75rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    #staff h1 {
+        margin-top: 60px;
+    }
+}
